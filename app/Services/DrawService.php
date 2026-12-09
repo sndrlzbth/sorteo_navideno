@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\UnsolvableDrawException;
 use App\Models\Exchange;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class DrawService
@@ -34,7 +35,7 @@ class DrawService
                 $exchange->participants()->whereKey($giverId)->update(['assigned_to_id' => $recipientId]);
             }
 
-            $exchange->drawn_at = now();
+            $exchange->drawn_at = Carbon::now();
             $exchange->save();
         });
     }
