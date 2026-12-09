@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', [ExchangeController::class, 'index'])->name('dashboard');
 
     Route::post('exchanges', [ExchangeController::class, 'store'])->name('exchanges.store');

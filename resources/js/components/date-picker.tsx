@@ -1,6 +1,7 @@
 import { format, parseISO } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { CalendarIcon } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import {
@@ -19,10 +20,11 @@ export function DatePicker({
     onChange: (value: string) => void;
     id?: string;
 }) {
+    const [open, setOpen] = useState(false);
     const date = value ? parseISO(value.slice(0, 10)) : undefined;
 
     return (
-        <Popover>
+        <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <Button
                     id={id}
@@ -44,9 +46,11 @@ export function DatePicker({
                     mode="single"
                     selected={date}
                     defaultMonth={date}
-                    onSelect={(selected) =>
-                        selected && onChange(format(selected, 'yyyy-MM-dd'))
-                    }
+                    onSelect={(selected) => {
+                        if (!selected) return;
+                        onChange(format(selected, 'yyyy-MM-dd'));
+                        setOpen(false);
+                    }}
                     locale={es}
                     autoFocus
                 />

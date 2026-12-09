@@ -13,12 +13,14 @@ export function formatEventDate(date: string): string {
         .split('-')
         .map((part) => Number(part));
 
-    return new Intl.DateTimeFormat('es-MX', {
+    const formatted = new Intl.DateTimeFormat('es-MX', {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
         year: 'numeric',
     }).format(new Date(year, month - 1, day));
+
+    return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
 export function formatAmount(amount: string | number): string {

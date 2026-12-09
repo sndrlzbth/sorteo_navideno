@@ -34,7 +34,8 @@ class DrawService
                 $exchange->participants()->whereKey($giverId)->update(['assigned_to_id' => $recipientId]);
             }
 
-            $exchange->update(['drawn_at' => now()]);
+            $exchange->drawn_at = now();
+            $exchange->save();
         });
     }
 
@@ -46,7 +47,8 @@ class DrawService
     {
         DB::transaction(function () use ($exchange) {
             $exchange->participants()->update(['assigned_to_id' => null]);
-            $exchange->update(['drawn_at' => null]);
+            $exchange->drawn_at = null;
+            $exchange->save();
         });
     }
 

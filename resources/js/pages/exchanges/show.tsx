@@ -13,6 +13,7 @@ import { useState } from 'react';
 import ExchangeController from '@/actions/App/Http/Controllers/ExchangeController';
 import ExclusionController from '@/actions/App/Http/Controllers/ExclusionController';
 import ParticipantController from '@/actions/App/Http/Controllers/ParticipantController';
+import WishlistController from '@/actions/App/Http/Controllers/WishlistController';
 import { DatePicker } from '@/components/date-picker';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
@@ -55,10 +56,13 @@ import type { Exchange, Participant } from '@/types';
 import { formatAmount, formatEventDate, whatsappUrl } from '@/lib/whatsapp';
 
 function buildInviteMessage(exchange: Exchange, participant: Participant) {
+    const wishlistUrl =
+        window.location.origin + WishlistController.show(participant.token).url;
+
     return (
         `¡Hola ${participant.name}! 🎄🎁 Ya estás en el intercambio navideño "${exchange.name}". ` +
         `Se realizará el ${formatEventDate(exchange.event_date)} y el monto del regalo es de ${formatAmount(exchange.amount)}. ` +
-        `Cuéntame qué te gustaría recibir para anotarlo. ¡Feliz Navidad!`
+        `Entra aquí y cuéntanos qué te gustaría recibir: ${wishlistUrl}`
     );
 }
 
@@ -294,7 +298,7 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                                 <p className="text-xs text-muted-foreground">
                                     Fecha
                                 </p>
-                                <p className="text-sm font-medium capitalize">
+                                <p className="text-sm font-medium">
                                     {formatEventDate(exchange.event_date)}
                                 </p>
                             </div>

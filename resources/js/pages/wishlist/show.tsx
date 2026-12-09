@@ -41,7 +41,7 @@ export default function WishlistShow({
                         <CardDescription>
                             Estás en el intercambio «{exchange.name}». Se
                             realizará el{' '}
-                            <span className="capitalize">
+                            <span>
                                 {formatEventDate(exchange.event_date)}
                             </span>{' '}
                             con un monto de {formatAmount(exchange.amount)}.

@@ -202,7 +202,7 @@ export default function Dashboard({ exchanges }: { exchanges: Exchange[] }) {
                                         </div>
                                     </CardHeader>
                                     <CardContent className="space-y-2 text-sm text-muted-foreground">
-                                        <p className="capitalize">
+                                        <p>
                                             {formatEventDate(
                                                 exchange.event_date,
                                             )}
