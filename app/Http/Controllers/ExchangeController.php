@@ -62,6 +62,14 @@ class ExchangeController extends Controller
             'exclusions.participantTwo',
         ]);
 
+        if ($exchange->host_participates) {
+            foreach ($exchange->participants as $participant) {
+                if (! $participant->is_host) {
+                    $participant->setRelation('assignedTo', null);
+                }
+            }
+        }
+
         return Inertia::render('exchanges/show', [
             'exchange' => $exchange,
         ]);

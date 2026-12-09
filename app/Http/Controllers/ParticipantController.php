@@ -71,4 +71,29 @@ class ParticipantController extends Controller
 
         return back();
     }
+
+    public function resetAccess(Participant $participant, DrawService $drawService): RedirectResponse
+    {
+        $exchange = $participant->exchange;
+
+        $this->authorize('update', $exchange);
+
+        if (! $exchange->isDrawn()) {
+            Inertia::flash('toast', [
+                'type' => 'error',
+                'message' => 'Todavía no se ha hecho el sorteo.',
+            ]);
+
+            return back();
+        }
+
+        $drawService->resetAccess($participant);
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => "Se generó un código nuevo para {$participant->name}.",
+        ]);
+
+        return back();
+    }
 }

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\UnsolvableDrawException;
 use App\Models\Exchange;
+use App\Models\Participant;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -31,8 +32,17 @@ class DrawService
         }
 
         DB::transaction(function () use ($exchange, $assignment) {
+            $usedCodes = [];
+
             foreach ($assignment as $giverId => $recipientId) {
-                $exchange->participants()->whereKey($giverId)->update(['assigned_to_id' => $recipientId]);
+                $code = $this->generateAccessCode($usedCodes);
+                $usedCodes[$code] = true;
+
+                $exchange->participants()->whereKey($giverId)->update([
+                    'assigned_to_id' => $recipientId,
+                    'access_code' => $code,
+                    'assignment_viewed_at' => null,
+                ]);
             }
 
             $exchange->drawn_at = Carbon::now();
@@ -47,10 +57,38 @@ class DrawService
     public function reset(Exchange $exchange): void
     {
         DB::transaction(function () use ($exchange) {
-            $exchange->participants()->update(['assigned_to_id' => null]);
+            $exchange->participants()->update([
+                'assigned_to_id' => null,
+                'access_code' => null,
+                'assignment_viewed_at' => null,
+            ]);
             $exchange->drawn_at = null;
             $exchange->save();
         });
+    }
+
+    /**
+     * Genera un código de acceso nuevo para un participante (por ejemplo si
+     * perdió el mensaje o ya consumió su única vista), sin tocar el resto
+     * del sorteo.
+     */
+    public function resetAccess(Participant $participant): void
+    {
+        $participant->access_code = $this->generateAccessCode([]);
+        $participant->assignment_viewed_at = null;
+        $participant->save();
+    }
+
+    /**
+     * @param  array<string, bool>  $usedCodes
+     */
+    private function generateAccessCode(array $usedCodes): string
+    {
+        do {
+            $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        } while (isset($usedCodes[$code]));
+
+        return $code;
     }
 
     /**

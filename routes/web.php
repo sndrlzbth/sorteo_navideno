@@ -21,6 +21,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('exchanges/{exchange}/participants', [ParticipantController::class, 'store'])->name('participants.store');
     Route::put('participants/{participant}', [ParticipantController::class, 'update'])->name('participants.update');
     Route::delete('participants/{participant}', [ParticipantController::class, 'destroy'])->name('participants.destroy');
+    Route::post('participants/{participant}/reset-access', [ParticipantController::class, 'resetAccess'])->name('participants.reset-access');
 
     Route::post('exchanges/{exchange}/exclusions', [ExclusionController::class, 'store'])->name('exclusions.store');
     Route::delete('exclusions/{exclusion}', [ExclusionController::class, 'destroy'])->name('exclusions.destroy');
@@ -28,5 +29,6 @@ Route::middleware(['auth'])->group(function () {
 
 Route::get('i/{token}', [WishlistController::class, 'show'])->name('wishlist.show');
 Route::put('i/{token}', [WishlistController::class, 'update'])->name('wishlist.update');
+Route::post('i/{token}', [WishlistController::class, 'reveal'])->name('wishlist.reveal');
 
 require __DIR__.'/settings.php';

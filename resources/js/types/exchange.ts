@@ -8,6 +8,8 @@ export type Participant = {
     token: string;
     assigned_to_id: number | null;
     assigned_to?: Participant | null;
+    access_code?: string | null;
+    assignment_viewed_at?: string | null;
     created_at: string;
     updated_at: string;
 };

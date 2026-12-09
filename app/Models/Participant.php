@@ -16,6 +16,8 @@ use Illuminate\Support\Str;
  * @property string|null $wishlist
  * @property string $token
  * @property int|null $assigned_to_id
+ * @property string|null $access_code
+ * @property Carbon|null $assignment_viewed_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -63,5 +65,10 @@ class Participant extends Model
     public function whatsappPhone(): string
     {
         return preg_replace('/\D+/', '', $this->phone);
+    }
+
+    public function hasViewedAssignment(): bool
+    {
+        return $this->assignment_viewed_at !== null;
     }
 }

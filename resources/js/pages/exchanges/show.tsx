@@ -2,6 +2,7 @@ import { Head, router, useForm } from '@inertiajs/react';
 import {
     CalendarDays,
     Gift,
+    KeyRound,
     MessageCircle,
     Pencil,
     Plus,
@@ -66,14 +67,14 @@ function buildInviteMessage(exchange: Exchange, participant: Participant) {
 }
 
 function buildResultMessage(exchange: Exchange, participant: Participant) {
-    const recipient = participant.assigned_to;
-    const wishlistLine = recipient?.wishlist
-        ? `Le gustaría recibir: ${recipient.wishlist}. `
-        : 'Todavía no tenemos su lista de deseos, pregúntale directamente. ';
+    const wishlistUrl =
+        window.location.origin + WishlistController.show(participant.token).url;
 
     return (
-        `¡Hola ${participant.name}! 🎅 Ya se hizo el sorteo de "${exchange.name}". ` +
-        `Te tocó regalarle a: ${recipient?.name}. ${wishlistLine}` +
+        `¡Hola ${participant.name}! 🎅 Ya se hizo el sorteo de "${exchange.name}".\n\n` +
+        `Entra aquí para ver a quién le toca regalarle:\n${wishlistUrl}\n\n` +
+        `Tu código de acceso es:\n${participant.access_code}\n\n` +
+        `Solo lo puedes ver una vez, ¡toma captura en cuanto te salga! ` +
         `Recuerda: el intercambio es el ${formatEventDate(exchange.event_date)} y el monto es de ${formatAmount(exchange.amount)}. ¡Feliz Navidad! 🎄🎁`
     );
 }
@@ -82,6 +83,8 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
     const participants = exchange.participants ?? [];
     const exclusions = exchange.exclusions ?? [];
     const isDrawn = exchange.drawn_at !== null;
+    const allWishlistsFilled =
+        participants.length > 0 && participants.every((p) => p.wishlist);
 
     const [editOpen, setEditOpen] = useState(false);
     const [addOpen, setAddOpen] = useState(false);
@@ -168,6 +171,10 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
 
     function deleteExchange() {
         router.delete(ExchangeController.destroy(exchange.id).url);
+    }
+
+    function resetAccess(participant: Participant) {
+        router.post(ParticipantController.resetAccess(participant.id).url);
     }
 
     return (
@@ -336,9 +343,11 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                 <Card>
                     <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
                         <p className="text-sm text-muted-foreground">
-                            {isDrawn
-                                ? 'El sorteo ya se realizó. Puedes avisar a cada participante por WhatsApp.'
-                                : 'Se necesitan al menos 3 participantes para poder sortear.'}
+                            {isDrawn && !allWishlistsFilled
+                                ? 'El sorteo ya se realizó, pero falta que algunos participantes digan qué quieren antes de poder avisarles a quién le toca regalar.'
+                                : isDrawn
+                                  ? 'El sorteo ya se realizó. Puedes avisar a cada participante por WhatsApp.'
+                                  : 'Se necesitan al menos 3 participantes para poder sortear.'}
                         </p>
                         <div className="flex gap-2">
                             {isDrawn && (
@@ -564,7 +573,7 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                                         </p>
                                     )}
 
-                                    <div className="flex flex-wrap gap-2 pt-1">
+                                    <div className="flex flex-wrap items-center gap-2 pt-1">
                                         <Button
                                             variant="outline"
                                             size="sm"
@@ -586,22 +595,47 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                                             </a>
                                         </Button>
 
-                                        {isDrawn && participant.assigned_to && (
-                                            <Button size="sm" asChild>
-                                                <a
-                                                    href={whatsappUrl(
-                                                        participant.phone,
-                                                        buildResultMessage(
-                                                            exchange,
-                                                            participant,
-                                                        ),
-                                                    )}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                >
-                                                    <Gift className="size-4" />
-                                                    Enviar a quién le regala
-                                                </a>
+                                        {isDrawn && participant.access_code && (
+                                            <Button
+                                                size="sm"
+                                                disabled={!allWishlistsFilled}
+                                                asChild={allWishlistsFilled}
+                                            >
+                                                {allWishlistsFilled ? (
+                                                    <a
+                                                        href={whatsappUrl(
+                                                            participant.phone,
+                                                            buildResultMessage(
+                                                                exchange,
+                                                                participant,
+                                                            ),
+                                                        )}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                    >
+                                                        <Gift className="size-4" />
+                                                        Enviar a quién le regala
+                                                    </a>
+                                                ) : (
+                                                    <>
+                                                        <Gift className="size-4" />
+                                                        Enviar a quién le regala
+                                                    </>
+                                                )}
+                                            </Button>
+                                        )}
+
+                                        {isDrawn && participant.access_code && (
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() =>
+                                                    resetAccess(participant)
+                                                }
+                                                title="Generarle un código nuevo (por ejemplo si perdió el mensaje o ya vio su código)"
+                                            >
+                                                <KeyRound className="size-4" />
+                                                Reiniciar código
                                             </Button>
                                         )}
                                     </div>
