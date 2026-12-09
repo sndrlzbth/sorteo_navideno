@@ -2,15 +2,25 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
+/**
+ * @property int $id
+ * @property int $exchange_id
+ * @property string $name
+ * @property string $phone
+ * @property bool $is_host
+ * @property string|null $wishlist
+ * @property string $token
+ * @property int|null $assigned_to_id
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
 class Participant extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
         'exchange_id',
         'name',
@@ -34,11 +44,17 @@ class Participant extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<Exchange, $this>
+     */
     public function exchange(): BelongsTo
     {
         return $this->belongsTo(Exchange::class);
     }
 
+    /**
+     * @return BelongsTo<Participant, $this>
+     */
     public function assignedTo(): BelongsTo
     {
         return $this->belongsTo(Participant::class, 'assigned_to_id');

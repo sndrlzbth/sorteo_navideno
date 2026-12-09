@@ -54,7 +54,7 @@ class DrawService
 
     /**
      * @param  array<int>  $participantIds
-     * @return array<int, array<int>> mapa participant_id => [ids prohibidos]
+     * @return array<int, array<int, bool>> mapa participant_id => set de ids prohibidos
      */
     private function buildForbiddenMap(Exchange $exchange, array $participantIds): array
     {
@@ -81,7 +81,7 @@ class DrawService
      * retrocede y se prueba otra combinación.
      *
      * @param  array<int>  $participantIds
-     * @param  array<int, array<int>>  $forbidden
+     * @param  array<int, array<int, bool>>  $forbidden
      * @return array<int, int>|null participant_id => assigned_to_id
      */
     private function findAssignment(array $participantIds, array $forbidden): ?array
@@ -101,7 +101,7 @@ class DrawService
 
     /**
      * @param  array<int>  $givers
-     * @param  array<int, array<int>>  $forbidden
+     * @param  array<int, array<int, bool>>  $forbidden
      * @param  array<int, int>  $assignment
      * @param  array<int, bool>  $usedRecipients
      */

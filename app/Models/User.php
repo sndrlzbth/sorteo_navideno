@@ -48,6 +48,9 @@ class User extends Authenticatable implements PasskeyUser
         ];
     }
 
+    /**
+     * @return HasMany<Exchange, $this>
+     */
     public function exchanges(): HasMany
     {
         return $this->hasMany(Exchange::class);
