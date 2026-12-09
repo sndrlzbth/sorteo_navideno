@@ -18,8 +18,8 @@ RUN npm run build \
     && npm prune --omit=dev \
     && composer dump-autoload --optimize
 
-RUN mkdir -p database storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
-    && touch database/database.sqlite \
+RUN mkdir -p database/sqlite storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && touch database/sqlite/database.sqlite \
     && chmod -R 775 storage bootstrap/cache database
 
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
