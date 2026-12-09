@@ -1,4 +1,4 @@
-import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import {
     CalendarDays,
     Gift,
@@ -34,7 +34,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     Dialog,
     DialogContent,
-    DialogDescription,
     DialogFooter,
     DialogHeader,
     DialogTitle,
@@ -224,9 +223,7 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                                             }
                                         />
                                         <InputError
-                                            message={
-                                                editForm.errors.event_date
-                                            }
+                                            message={editForm.errors.event_date}
                                         />
                                     </div>
                                     <div className="grid gap-2">
@@ -516,9 +513,9 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                                                         </AlertDialogTitle>
                                                         {isDrawn && (
                                                             <AlertDialogDescription>
-                                                                El sorteo ya
-                                                                se realizó, si
-                                                                lo quitas se
+                                                                El sorteo ya se
+                                                                realizó, si lo
+                                                                quitas se
                                                                 reiniciará y
                                                                 tendrás que
                                                                 volver a
@@ -568,7 +565,11 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                                     )}
 
                                     <div className="flex flex-wrap gap-2 pt-1">
-                                        <Button variant="outline" size="sm" asChild>
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            asChild
+                                        >
                                             <a
                                                 href={whatsappUrl(
                                                     participant.phone,
@@ -621,9 +622,8 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                             </CardHeader>
                             <CardContent className="flex flex-col gap-3">
                                 <p className="text-sm text-muted-foreground">
-                                    Elige dos personas que no deben
-                                    regalarse entre sí (por ejemplo, una
-                                    pareja).
+                                    Elige dos personas que no deben regalarse
+                                    entre sí (por ejemplo, una pareja).
                                 </p>
                                 <div className="flex flex-wrap items-end gap-2">
                                     <div className="grid gap-1.5">
@@ -683,9 +683,7 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                                                     .map((p) => (
                                                         <SelectItem
                                                             key={p.id}
-                                                            value={String(
-                                                                p.id,
-                                                            )}
+                                                            value={String(p.id)}
                                                         >
                                                             {p.name}
                                                         </SelectItem>
@@ -709,8 +707,7 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                                     message={
                                         exclusionForm.errors
                                             .participant_one_id ||
-                                        exclusionForm.errors
-                                            .participant_two_id
+                                        exclusionForm.errors.participant_two_id
                                     }
                                 />
                             </CardContent>
@@ -781,9 +778,7 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                                     )
                                 }
                             />
-                            <InputError
-                                message={participantForm.errors.name}
-                            />
+                            <InputError message={participantForm.errors.name} />
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="edit-p-phone">WhatsApp</Label>
@@ -822,9 +817,7 @@ export default function ShowExchange({ exchange }: { exchange: Exchange }) {
                         </div>
                     </div>
                     <DialogFooter>
-                        <Button onClick={submitEditParticipant}>
-                            Guardar
-                        </Button>
+                        <Button onClick={submitEditParticipant}>Guardar</Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>

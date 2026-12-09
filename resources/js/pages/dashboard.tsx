@@ -73,7 +73,9 @@ export default function Dashboard({ exchanges }: { exchanges: Exchange[] }) {
 
                             <div className="grid gap-4 py-2">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="name">Nombre del intercambio</Label>
+                                    <Label htmlFor="name">
+                                        Nombre del intercambio
+                                    </Label>
                                     <Input
                                         id="name"
                                         value={form.data.name}
@@ -86,7 +88,9 @@ export default function Dashboard({ exchanges }: { exchanges: Exchange[] }) {
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="event_date">Fecha del intercambio</Label>
+                                    <Label htmlFor="event_date">
+                                        Fecha del intercambio
+                                    </Label>
                                     <DatePicker
                                         id="event_date"
                                         value={form.data.event_date}
@@ -94,11 +98,15 @@ export default function Dashboard({ exchanges }: { exchanges: Exchange[] }) {
                                             form.setData('event_date', value)
                                         }
                                     />
-                                    <InputError message={form.errors.event_date} />
+                                    <InputError
+                                        message={form.errors.event_date}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="amount">Monto del regalo (MXN)</Label>
+                                    <Label htmlFor="amount">
+                                        Monto del regalo (MXN)
+                                    </Label>
                                     <Input
                                         id="amount"
                                         type="number"
@@ -106,7 +114,10 @@ export default function Dashboard({ exchanges }: { exchanges: Exchange[] }) {
                                         step="0.01"
                                         value={form.data.amount}
                                         onChange={(e) =>
-                                            form.setData('amount', e.target.value)
+                                            form.setData(
+                                                'amount',
+                                                e.target.value,
+                                            )
                                         }
                                         placeholder="300"
                                     />
@@ -210,7 +221,8 @@ export default function Dashboard({ exchanges }: { exchanges: Exchange[] }) {
                                         <p>{formatAmount(exchange.amount)}</p>
                                         <p className="flex items-center gap-1">
                                             <Users className="size-4" />
-                                            {exchange.participants_count ?? 0}{' '}
+                                            {exchange.participants_count ??
+                                                0}{' '}
                                             participantes
                                         </p>
                                     </CardContent>

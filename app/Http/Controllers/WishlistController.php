@@ -13,7 +13,7 @@ class WishlistController extends Controller
     public function show(string $token): Response
     {
         $participant = Participant::where('token', $token)->firstOrFail();
-        $participant->load('exchange');
+        $participant->load(['exchange', 'assignedTo']);
 
         return Inertia::render('wishlist/show', [
             'participant' => $participant,
